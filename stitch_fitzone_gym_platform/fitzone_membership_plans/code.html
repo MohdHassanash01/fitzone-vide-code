@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone — Choose Your Fitness Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-lime': '#B6FF3B',
+        'on-neon-lime': '#121F00',
+        'primary': '#B6FF3B',
+        'on-primary': '#121F00',
+        'primary-container': '#223600',
+        'on-primary-container': '#D4FF92',
+        'secondary': '#C7F086',
+        'on-secondary': '#121F00',
+        'surface': '#0E0E11',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1E1E24',
+        'surface-container-high': '#282830',
+        'surface-container-highest': '#303034',
+        'on-surface': '#F3EFF5',
+        'on-surface-variant': '#ACAAB0',
+        'outline': '#78767B',
+        'outline-variant': '#303034',
+        'success': '#95DA03',
+        'on-success': '#121F00',
+        'success-container': '#223600',
+        'on-success-container': '#D4FF92',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'warning-container': '#3D2800',
+        'on-warning-container': '#FDE68A',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .lime-ambient { box-shadow: 0 0 60px -15px rgba(182, 255, 59, 0.25); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-neon-lime selection:text-on-neon-lime">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Responsive Navbar (Shell Parity with Homepage) -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../homepage/FitZoneHomepage.html" class="flex items-center gap-gutter-sm group">
+          <span class="w-10 h-10 rounded bg-neon-lime text-on-neon-lime flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">FITZONE</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/FitZoneHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../membership/FitZoneMembership.html" class="font-label text-label-lg text-neon-lime" data-design-text-token="label-lg">Membership</a>
+          <a href="../homepage/FitZoneHomepage.html#why-fitzone" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm">
+          <a href="../login/FitZoneLogin.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-4 py-2.5 rounded text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="../signup/FitZoneSignup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface hover:border-neon-lime">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../homepage/FitZoneHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-2">Home</a>
+        <a href="../membership/FitZoneMembership.html" class="font-label text-label-lg text-neon-lime py-2">Membership</a>
+        <a href="../homepage/FitZoneHomepage.html#why-fitzone" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-2">About Us</a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-2">Contact</a>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-outline-variant">
+          <a href="../login/FitZoneLogin.html" class="inline-flex items-center justify-center px-4 py-3 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg">Login</a>
+          <a href="../signup/FitZoneSignup.html" class="inline-flex items-center justify-center px-4 py-3 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Membership Header -->
+      <section class="max-w-7xl mx-auto px-gutter-lg pt-section-sm lg:pt-section-lg pb-gutter-xl text-center">
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance" data-design-text-token="display-lg">
+          CHOOSE YOUR <span class="text-neon-lime">FITNESS</span> JOURNEY
+        </h1>
+        <p class="text-body-lg text-on-surface-variant mt-4 max-w-prose mx-auto text-pretty" data-design-text-token="body-lg">
+          Invest in yourself. Find the membership that fits your goals.
+        </p>
+      </section>
+
+      <!-- Three Pricing Cards -->
+      <section class="max-w-7xl mx-auto px-gutter-lg pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Monthly Membership -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <p class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Duration: 1 Month</p>
+                <h2 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Monthly Membership</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹999</span>
+                <span class="text-body-md text-on-surface-variant" data-design-text-token="body-md">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-4 pt-6 border-t border-outline-variant text-body-lg text-on-surface">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Gym Access</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Cardio &amp; Strength Equipment</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Locker Access</span>
+                </li>
+              </ul>
+            </div>
+            <a href="../signup/FitZoneSignup.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:border-neon-lime hover:bg-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Buy Membership</span>
+            </a>
+          </article>
+
+          <!-- Half-Yearly Membership (MOST POPULAR) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container border-2 border-neon-lime p-gutter-xl flex flex-col justify-between gap-gutter-xl lime-ambient">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-label text-label-md text-neon-lime uppercase shrink-0" data-design-text-token="label-md">Duration: 6 Months</p>
+                <span data-component-id="badge-popular" data-component-type="badge" data-component-variant="status" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-neon-lime text-on-neon-lime font-label text-label-sm uppercase" data-design-text-token="label-sm">MOST POPULAR</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Half-Yearly Membership</h2>
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-display-lg-mobile lg:text-display-lg text-neon-lime tabular-nums" data-design-text-token="display-lg">₹4,999</span>
+                <span class="text-body-md text-on-surface-variant" data-design-text-token="body-md">/ 6 months</span>
+              </div>
+              <ul class="flex flex-col gap-4 pt-6 border-t border-outline-variant text-body-lg text-on-surface">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>All Monthly Features</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Priority Gym Access</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Personal Fitness Assessment</span>
+                </li>
+              </ul>
+            </div>
+            <a href="../signup/FitZoneSignup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg hover:bg-secondary active:scale-[0.98] transition-colors transition-transform duration-state-change">
+              <span data-design-text-token="label-lg">Buy Membership</span>
+            </a>
+          </article>
+
+          <!-- Annual Membership -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <p class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Duration: 12 Months</p>
+                <h2 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Annual Membership</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹8,999</span>
+                <span class="text-body-md text-on-surface-variant" data-design-text-token="body-md">/ year</span>
+              </div>
+              <ul class="flex flex-col gap-4 pt-6 border-t border-outline-variant text-body-lg text-on-surface">
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>All Half-Yearly Features</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Premium Gym Access</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-neon-lime text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Fitness Progress Tracking</span>
+                </li>
+              </ul>
+            </div>
+            <a href="../signup/FitZoneSignup.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:border-neon-lime hover:bg-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Buy Membership</span>
+            </a>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-neon-lime text-on-neon-lime flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">FITZONE</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant">High-performance strength &amp; conditioning club.</p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <p class="font-label text-label-md text-on-surface uppercase">Navigation</p>
+          <a href="../homepage/FitZoneHomepage.html" class="text-body-sm text-on-surface-variant hover:text-neon-lime">Home</a>
+          <a href="../membership/FitZoneMembership.html" class="text-body-sm text-on-surface-variant hover:text-neon-lime">Membership</a>
+          <a href="../homepage/FitZoneHomepage.html#why-fitzone" class="text-body-sm text-on-surface-variant hover:text-neon-lime">About Us</a>
+          <a href="../user-dashboard/FitZoneUserDashboard.html" class="text-body-sm text-on-surface-variant hover:text-neon-lime">Member Portal</a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <p class="font-label text-label-md text-on-surface uppercase">Contact</p>
+          <p class="text-body-sm text-on-surface-variant">42 Indiranagar 100ft Rd, Bengaluru</p>
+          <p class="text-body-sm text-on-surface-variant">support@fitzone.in</p>
+          <p class="text-body-sm text-on-surface-variant tabular-nums">+91 80 4123 9900</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <p class="font-label text-label-md text-on-surface uppercase">Follow Us</p>
+          <div class="flex items-center gap-3">
+            <a href="#instagram" aria-label="FitZone Instagram" class="w-9 h-9 rounded border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-neon-lime hover:border-neon-lime">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="#youtube" aria-label="FitZone YouTube" class="w-9 h-9 rounded border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-neon-lime hover:border-neon-lime">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            </a>
+            <a href="#share" aria-label="Share FitZone" class="w-9 h-9 rounded border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-neon-lime hover:border-neon-lime">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="text-body-sm text-on-surface-variant">© 2026 FitZone Athletic Club. All rights reserved.</p>
+        <p class="text-body-sm text-on-surface-variant">Open Daily 24/7</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) {
+          mobileMenu.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileMenu.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

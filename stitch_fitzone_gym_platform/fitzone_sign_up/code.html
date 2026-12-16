@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone — Start Your Transformation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-lime': '#B6FF3B',
+        'on-neon-lime': '#121F00',
+        'primary': '#B6FF3B',
+        'on-primary': '#121F00',
+        'primary-container': '#223600',
+        'on-primary-container': '#D4FF92',
+        'secondary': '#C7F086',
+        'on-secondary': '#121F00',
+        'surface': '#0E0E11',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1E1E24',
+        'surface-container-high': '#282830',
+        'surface-container-highest': '#303034',
+        'on-surface': '#F3EFF5',
+        'on-surface-variant': '#ACAAB0',
+        'outline': '#78767B',
+        'outline-variant': '#303034',
+        'success': '#95DA03',
+        'on-success': '#121F00',
+        'success-container': '#223600',
+        'on-success-container': '#D4FF92',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'warning-container': '#3D2800',
+        'on-warning-container': '#FDE68A',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-neon-lime selection:text-on-neon-lime">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Side: Gym Image & Motivational Copy -->
+    <section class="lg:col-span-6 relative bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-gutter-xl overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNV5OOsYeXtCQ6NpLa7LNWGm0ZuU9jCknt6E8yhmgIN6Hiid34wRaizDwKbZ9iF5XQI-Sn54asN0TyQsvtEB_EDdWsu1M5kbCTBsabu8uk2MAVIJnqkvPfbAOtU-FNMPzluObwNKQfQflVjG0PAXezzZLpoxuaFyNyhm07JpS2t5gT2X61UOpJVzluZD7_7BRZ-xIJHsS1L04QBTbzsevSZ4wAC_7YDd2Pr0X09Th3wA" alt="Athlete chalking hands at FitZone" class="absolute inset-0 w-full h-full object-cover opacity-40">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../homepage/FitZoneHomepage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded bg-neon-lime text-on-neon-lime flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FITZONE</span>
+        </a>
+      </div>
+
+      <div class="relative z-10 pt-section-lg pb-gutter-md max-w-lg">
+        <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface uppercase text-balance" data-design-text-token="display-md">
+          START YOUR <span class="text-neon-lime">TRANSFORMATION</span>
+        </h1>
+        <p class="text-body-lg text-on-surface-variant mt-4 text-pretty" data-design-text-token="body-lg">
+          Unlock 24/7 access to competition-grade strength zones, certified coaches, and real-time membership tracking.
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Side: Signup Form -->
+    <main class="lg:col-span-6 flex items-center justify-center p-gutter-lg sm:p-gutter-xl">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create your account</h2>
+          <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Join FitZone in under a minute.</p>
+        </div>
+
+        <form id="signup-form" novalidate class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+            <input id="signup-name" type="text" required placeholder="Aarav Sharma" class="w-full rounded bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none">
+            <span id="err-name" role="alert" hidden class="text-body-sm text-error" data-design-text-token="body-sm">Please enter your full name</span>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-title-lg pointer-events-none">mail</span>
+              <input id="signup-email" type="email" required inputmode="email" placeholder="aarav@fitzone.in" class="w-full rounded bg-surface-container-low border border-outline-variant pl-11 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none">
+            </div>
+            <span id="err-email" role="alert" hidden class="text-body-sm text-error" data-design-text-token="body-sm">Enter a valid email address</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone Number</span>
+            <input id="signup-phone" type="tel" required inputmode="numeric" placeholder="+91 98765 43210" class="w-full rounded bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none tabular-nums">
+            <span id="err-phone" role="alert" hidden class="text-body-sm text-error" data-design-text-token="body-sm">Enter a valid 10-digit phone number</span>
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="signup-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+            <div class="relative flex items-center">
+              <input id="signup-password" type="password" required placeholder="Minimum 8 characters" class="w-full rounded bg-surface-container-low border border-outline-variant pl-4 pr-11 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none">
+              <button type="button" data-toggle-pw="signup-password" aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-neon-lime">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="err-password" role="alert" hidden class="text-body-sm text-error" data-design-text-token="body-sm">Password must be at least 8 characters</span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="signup-confirm" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Confirm Password</label>
+            <div class="relative flex items-center">
+              <input id="signup-confirm" type="password" required placeholder="Re-enter password" class="w-full rounded bg-surface-container-low border border-outline-variant pl-4 pr-11 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none">
+              <button type="button" data-toggle-pw="signup-confirm" aria-label="Toggle confirm password visibility" class="absolute right-3 text-on-surface-variant hover:text-neon-lime">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="err-confirm" role="alert" hidden class="text-body-sm text-error" data-design-text-token="body-sm">Passwords do not match</span>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full inline-flex items-center justify-center px-6 py-3.5 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg hover:bg-secondary active:scale-[0.98] transition-colors transition-transform duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <p class="text-body-md text-on-surface-variant text-center" data-design-text-token="body-md">
+          Already have an account?
+          <a href="../login/FitZoneLogin.html" class="font-label text-label-lg text-neon-lime hover:underline ml-1">Login</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.getAttribute('data-toggle-pw'));
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      });
+    });
+
+    const form = document.getElementById('signup-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById('signup-name');
+      const email = document.getElementById('signup-email');
+      const phone = document.getElementById('signup-phone');
+      const pw = document.getElementById('signup-password');
+      const confirm = document.getElementById('signup-confirm');
+
+      const setErr = (el, errId, show) => {
+        const err = document.getElementById(errId);
+        if (show) {
+          err.removeAttribute('hidden');
+          el.classList.add('border-error');
+          valid = false;
+        } else {
+          err.setAttribute('hidden', '');
+          el.classList.remove('border-error');
+        }
+      };
+
+      setErr(name, 'err-name', name.value.trim().length < 2);
+      setErr(email, 'err-email', !email.value.includes('@'));
+      setErr(phone, 'err-phone', phone.value.replace(/\D/g, '').length < 10);
+      setErr(pw, 'err-password', pw.value.length < 8);
+      setErr(confirm, 'err-confirm', confirm.value !== pw.value || confirm.value === '');
+
+      if (valid) {
+        window.location.href = '../user-dashboard/FitZoneUserDashboard.html';
+      }
+    });
+  </script>
+
+
+</body></html>

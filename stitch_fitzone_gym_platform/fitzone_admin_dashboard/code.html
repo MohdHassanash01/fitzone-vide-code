@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-lime': '#B6FF3B',
+        'on-neon-lime': '#121F00',
+        'primary': '#B6FF3B',
+        'on-primary': '#121F00',
+        'primary-container': '#223600',
+        'on-primary-container': '#D4FF92',
+        'secondary': '#C7F086',
+        'on-secondary': '#121F00',
+        'surface': '#0E0E11',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1E1E24',
+        'surface-container-high': '#282830',
+        'surface-container-highest': '#303034',
+        'on-surface': '#F3EFF5',
+        'on-surface-variant': '#ACAAB0',
+        'outline': '#78767B',
+        'outline-variant': '#303034',
+        'success': '#95DA03',
+        'on-success': '#121F00',
+        'success-container': '#223600',
+        'on-success-container': '#D4FF92',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'warning-container': '#3D2800',
+        'on-warning-container': '#FDE68A',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-neon-lime selection:text-on-neon-lime">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-gutter-md h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded bg-neon-lime text-on-neon-lime flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface">FITZONE ADMIN</span>
+      </div>
+      <button id="admin-drawer-open" type="button" aria-label="Open admin menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <div id="admin-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-surface/80 lg:hidden"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-gutter-lg -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between">
+          <a href="../homepage/FitZoneHomepage.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded bg-neon-lime text-on-neon-lime flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">FITZONE</span>
+              <span class="font-label text-label-sm text-neon-lime uppercase">Admin Console</span>
+            </div>
+          </a>
+          <button id="admin-drawer-close" type="button" aria-label="Close admin menu" class="lg:hidden text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <button type="button" data-section="sec-dashboard" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-section="sec-users" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span>Users</span>
+          </button>
+          <button type="button" data-section="sec-plans" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">loyalty</span>
+            <span>Membership Plans</span>
+          </button>
+          <button type="button" data-section="sec-users" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+            <span>Memberships</span>
+          </button>
+          <button type="button" data-section="sec-payments" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span>Payments</span>
+          </button>
+          <button type="button" data-section="sec-dashboard" class="admin-nav flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant">
+        <a href="../login/FitZoneLogin.html" class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-error font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-display-md-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Club Operations Overview</h1>
+          <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Live membership volume, revenue performance, and plan controls.</p>
+        </div>
+        <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-neon-lime text-on-neon-lime font-label text-label-lg hover:bg-secondary cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Create Plan</span>
+        </button>
+      </div>
+
+      <!-- KPI Overview Cards -->
+      <section id="sec-dashboard" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Total Users</span>
+          <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">1,482</p>
+          <span class="text-body-sm text-success">+12.4% vs last month</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Active Members</span>
+          <p class="font-headline text-display-md text-neon-lime tabular-nums" data-design-text-token="display-md">1,124</p>
+          <span class="text-body-sm text-on-surface-variant">75.8% retention rate</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Expired Members</span>
+          <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">198</p>
+          <span class="text-body-sm text-warning">42 eligible for renewal</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Total Revenue</span>
+          <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹48.9L</p>
+          <span class="text-body-sm text-success">₹6,42,000 this month</span>
+        </article>
+      </section>
+
+      <!-- Revenue Chart & Active/Expired Overview -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <article class="lg:col-span-8 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Monthly Revenue Trend</h2>
+              <p class="text-body-sm text-on-surface-variant">Jul – Dec 2026 (in ₹ Lakhs)</p>
+            </div>
+            <span class="font-mono text-mono-md text-neon-lime tabular-nums">+18.2% YoY</span>
+          </div>
+
+          <!-- Clean SVG Bar Chart -->
+          <div class="w-full pt-4">
+            <svg viewBox="0 0 600 180" class="w-full h-auto" role="img" aria-label="Monthly revenue bar chart from July to December">
+              <line x1="0" y1="150" x2="600" y2="150" stroke="#303034" stroke-width="1"></line>
+              <rect x="25" y="70" width="54" height="80" rx="6" fill="#282830"></rect>
+              <text x="52" y="170" text-anchor="middle" fill="#ACAAB0" font-size="12">Jul</text>
+              <rect x="120" y="55" width="54" height="95" rx="6" fill="#282830"></rect>
+              <text x="147" y="170" text-anchor="middle" fill="#ACAAB0" font-size="12">Aug</text>
+              <rect x="215" y="60" width="54" height="90" rx="6" fill="#282830"></rect>
+              <text x="242" y="170" text-anchor="middle" fill="#ACAAB0" font-size="12">Sep</text>
+              <rect x="310" y="40" width="54" height="110" rx="6" fill="#282830"></rect>
+              <text x="337" y="170" text-anchor="middle" fill="#ACAAB0" font-size="12">Oct</text>
+              <rect x="405" y="30" width="54" height="120" rx="6" fill="#282830"></rect>
+              <text x="432" y="170" text-anchor="middle" fill="#ACAAB0" font-size="12">Nov</text>
+              <rect x="500" y="14" width="54" height="136" rx="6" fill="#B6FF3B"></rect>
+              <text x="527" y="170" text-anchor="middle" fill="#B6FF3B" font-size="12" font-weight="700">Dec</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Active vs Expired Membership Overview -->
+        <article class="lg:col-span-4 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Membership Split</h2>
+            <p class="text-body-sm text-on-surface-variant">Active vs Expired overview</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div>
+              <div class="flex justify-between text-body-sm mb-1">
+                <span class="text-on-surface">Active Members</span>
+                <span class="text-neon-lime font-semibold tabular-nums">1,124 (85%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full bg-neon-lime w-[85%] rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-body-sm mb-1">
+                <span class="text-on-surface">Expired Members</span>
+                <span class="text-error font-semibold tabular-nums">198 (15%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full bg-error w-[15%] rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-outline-variant flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant">Top Plan</span>
+            <span class="font-label text-label-md text-neon-lime">Half-Yearly (6M)</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Membership Plans Management -->
+      <section id="sec-plans" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Membership Plans</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Monthly</h3>
+                <p class="font-headline text-headline-md text-neon-lime tabular-nums mt-1">₹999 <span class="text-body-sm text-on-surface-variant font-body">/ 1 Month</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-outline-variant">
+              <button type="button" class="flex-1 px-3 py-2 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-md hover:border-neon-lime cursor-pointer">Edit Plan</button>
+              <button type="button" class="px-3 py-2 rounded border border-outline-variant text-on-surface-variant hover:text-error font-label text-label-md cursor-pointer">Deactivate</button>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-low border border-neon-lime p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Half-Yearly</h3>
+                <p class="font-headline text-headline-md text-neon-lime tabular-nums mt-1">₹4,999 <span class="text-body-sm text-on-surface-variant font-body">/ 6 Months</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-outline-variant">
+              <button type="button" class="flex-1 px-3 py-2 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-md hover:border-neon-lime cursor-pointer">Edit Plan</button>
+              <button type="button" class="px-3 py-2 rounded border border-outline-variant text-on-surface-variant hover:text-error font-label text-label-md cursor-pointer">Deactivate</button>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Annual</h3>
+                <p class="font-headline text-headline-md text-neon-lime tabular-nums mt-1">₹8,999 <span class="text-body-sm text-on-surface-variant font-body">/ 12 Months</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-outline-variant">
+              <button type="button" class="flex-1 px-3 py-2 rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-md hover:border-neon-lime cursor-pointer">Edit Plan</button>
+              <button type="button" class="px-3 py-2 rounded border border-outline-variant text-on-surface-variant hover:text-error font-label text-label-md cursor-pointer">Deactivate</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Users Management & Recent Payments -->
+      <section id="sec-users" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Users &amp; Memberships</h2>
+          <div class="relative w-full sm:w-72">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-lg pointer-events-none">search</span>
+            <input id="user-search" type="search" placeholder="Search users by name or email..." class="w-full rounded bg-surface-container-low border border-outline-variant pl-10 pr-4 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-neon-lime focus:ring-1 focus:ring-neon-lime focus:outline-none">
+          </div>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-low">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Member</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Plan</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Account Status</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Membership Status</span></th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="divide-y divide-outline-variant">
+              <tr class="user-row hover:bg-surface-container">
+                <td class="px-5 py-3.5">
+                  <p class="text-body-md font-medium text-on-surface">Aarav Sharma</p>
+                  <p class="text-body-sm text-on-surface-variant">aarav@fitzone.in</p>
+                </td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Half-Yearly (6M)</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+              </tr>
+              <tr class="user-row hover:bg-surface-container">
+                <td class="px-5 py-3.5">
+                  <p class="text-body-md font-medium text-on-surface">Ananya Patel</p>
+                  <p class="text-body-sm text-on-surface-variant">ananya.p@gmail.com</p>
+                </td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Annual (12M)</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+              </tr>
+              <tr class="user-row hover:bg-surface-container">
+                <td class="px-5 py-3.5">
+                  <p class="text-body-md font-medium text-on-surface">Karan Malhotra</p>
+                  <p class="text-body-sm text-on-surface-variant">karan.m@outlook.com</p>
+                </td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Monthly (1M)</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span></td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Expired</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Payments Table -->
+      <section id="sec-payments" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Payments</h2>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-low">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Transaction ID</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Member</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Amount</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span class="font-label text-label-md uppercase">Status</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container">
+                <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant">FZ-TXN-89412</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Aarav Sharma · aarav@fitzone.in</td>
+                <td class="px-5 py-3.5 text-body-md font-semibold text-on-surface tabular-nums">₹4,999</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container">
+                <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant">FZ-TXN-89408</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Ananya Patel · ananya.p@gmail.com</td>
+                <td class="px-5 py-3.5 text-body-md font-semibold text-on-surface tabular-nums">₹8,999</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container">
+                <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant">FZ-TXN-89395</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface">Karan Malhotra · karan.m@outlook.com</td>
+                <td class="px-5 py-3.5 text-body-md font-semibold text-on-surface tabular-nums">₹999</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-drawer-backdrop');
+    const openBtn = document.getElementById('admin-drawer-open');
+    const closeBtn = document.getElementById('admin-drawer-close');
+
+    const toggleDrawer = (open) => {
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.removeAttribute('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.setAttribute('hidden', '');
+      }
+    };
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+
+    const searchInput = document.getElementById('user-search');
+    const userRows = document.querySelectorAll('.user-row');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        userRows.forEach(row => {
+          row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    }
+  </script>
+
+
+</body></html>
