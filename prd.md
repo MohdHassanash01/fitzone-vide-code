@@ -83,7 +83,7 @@ The application will use the MERN stack, with Razorpay integrated as the payment
 
 # 3. User Roles
 
-The application will support two roles.
+The application will support two authenticated roles (`user` and `admin`) plus unauthenticated Guest visitors.
 
 ## 3.1 Guest User
 
@@ -127,7 +127,8 @@ Permissions:
 - View payment records.
 - View revenue analytics.
 - Activate or deactivate user accounts.
-- Manage gym information.
+- Process payment refunds via Razorpay.
+- Manage gym information (Future enhancement; static in initial MVP).
 
 Admin access must be protected by backend role-based authorization.
 
@@ -150,7 +151,7 @@ The homepage will provide an introduction to FitZone.
 - Trainers section.
 - Membership plans preview.
 - Testimonials.
-- Contact section.
+- Dedicated Contact section with a contact form.
 - Footer.
 
 ### Navigation
@@ -170,7 +171,7 @@ Headline:
 
 Subheadline:
 
-"Transform your body, strengthen your mind, and achieve your fitness goals with FitZone."
+"Push your limits. Transform your body. Become the strongest version of yourself at FitZone."
 
 CTA buttons:
 - Join FitZone
@@ -197,6 +198,7 @@ Requirements:
 - Passwords must be hashed using bcrypt.
 - User role must default to `user`.
 - Users must not be allowed to select the admin role during registration.
+- Initial admin accounts are provisioned exclusively via an idempotent CLI seed script (`npm run seed:admin`) reading credentials from environment variables.
 
 ### Login
 
@@ -208,7 +210,7 @@ Users can log in using:
 Requirements:
 - Verify credentials securely.
 - Generate a JWT access token.
-- Use secure authentication cookie handling.
+- Store the token in an `HttpOnly` cookie (`SameSite=Lax`, `Secure` in production) using Vite proxy in local development and same-site custom domains in production, with CORS `credentials: true`.
 - Redirect authenticated users to their dashboard.
 - Return appropriate errors for invalid credentials.
 
@@ -236,8 +238,8 @@ FitZone will provide three membership plans.
 | Plan | Duration | Example Price |
 |---|---|---:|
 | Monthly | 1 Month | ₹999 |
-| Half-Yearly | 6 Months | ₹4,999 |
-| Yearly | 12 Months | ₹8,999 |
+| Half-Yearly (Most Popular) | 6 Months | ₹4,999 |
+| Annual (Yearly) | 12 Months | ₹8,999 |
 
 Prices are tentative and configurable by the admin.
 
@@ -257,8 +259,8 @@ Each membership plan should include:
 1. User logs into the application.
 2. User opens the Membership page.
 3. User selects a membership plan.
-4. Backend validates the selected plan.
-5. Backend creates a Razorpay order.
+4. Backend validates the selected active plan.
+5. Backend creates a pending Membership, a created Payment record, and a Razorpay order (`POST /payments/create-order`).
 6. Frontend opens Razorpay Checkout.
 7. User completes payment.
 8. Backend verifies payment signature.
@@ -385,10 +387,10 @@ Display all payment transactions in a table.
 ## 7.4 Profile Management
 
 Users can:
-- View profile.
+- View profile (email is read-only in MVP).
 - Update name.
 - Update phone number.
-- Change password.
+- Change password (dedicated Change Password flow).
 
 Email change functionality can be added later with verification.
 
@@ -434,8 +436,9 @@ Admin can:
 - Search payment records.
 - Filter payments by status.
 - View payment details.
+- Initiate full refunds via Razorpay.
 
-Refunds must be handled through a secure backend process and must update membership status according to the refund policy.
+Refunds must be handled through a secure backend process calling the Razorpay Refunds API (and synced via `refund.processed` webhook). Confirmed refunds must update payment status to `Refunded` and update the associated membership status to `Cancelled` (excluding refunded amounts from net revenue).
 
 ---
 
@@ -444,19 +447,32 @@ Refunds must be handled through a secure backend process and must update members
 ## 9.1 Design System
 
 Design inspiration:
-Premium modern gym websites.
+Premium modern athletic club aesthetic, aligned with [fitzone_design_system.md](design-perference/stitch_fitzone_gym_platform/fitzone_design_system.md) and the Google Stitch UI designs.
 
 Color Palette:
 
-| Element | Color |
-|---|---|
-| Primary Background | #0A0A0A |
-| Secondary Background | #171717 |
-| Primary Accent | #B6FF3B |
-| Primary Text | #FFFFFF |
-| Secondary Text | #A3A3A3 |
-| Error | #EF4444 |
-| Success | #22C55E |
+| Token | Hex | Usage |
+|---|---|---|
+| `surface` | `#0E0E11` | Primary page background |
+| `surface-container-low` | `#16161A` | Cards, sidebars, auth split panel, input backgrounds |
+| `surface-container` | `#1E1E24` | Interactive cards, table headers, hover surfaces |
+| `surface-container-high` | `#282830` | Elevated hover states, chart bars |
+| `outline-variant` | `#303034` | Hairline borders and dividers |
+| `neon-lime` (`primary`) | `#B6FF3B` | Primary CTAs, active highlights, focus rings |
+| `on-neon-lime` (`on-primary`) | `#121F00` | Text/icons on neon lime |
+| `secondary` | `#C7F086` | Primary button hover state |
+| `on-surface` | `#F3EFF5` | Primary text |
+| `on-surface-variant` | `#ACAAB0` | Secondary text, labels, placeholders |
+| `success` | `#95DA03` | Positive status indicators (`#223600` container / `#D4FF92` text) |
+| `warning` | `#F59E0B` | Expiring/pending indicators (`#3D2800` container / `#FDE68A` text) |
+| `error` | `#FF897D` | Error/failed indicators (`#690005` container / `#FFDAD6` text) |
+
+Typography & Icons:
+
+- **Headings / Display:** `Red Hat Display` (700/800)
+- **Body & UI Controls:** `Commissioner` (400/500/600/700)
+- **Monospace / IDs:** `Source Code Pro` (500/600) with `tabular-nums` for prices, dates, and metrics
+- **Icons:** `Lucide React` (matching the Google Stitch visual language)
 
 ## 9.2 Design Principles
 
@@ -497,6 +513,7 @@ Fields:
 - `password`
 - `role`
 - `isActive`
+- `memberCode`
 - `createdAt`
 - `updatedAt`
 
@@ -510,6 +527,8 @@ Fields:
 - `price`
 - `description`
 - `features`
+- `isPopular`
+- `displayOrder`
 - `isActive`
 - `createdAt`
 - `updatedAt`
@@ -528,6 +547,7 @@ Fields:
 - `expiryDate`
 - `status`
 - `paymentId`
+- `cancelledAt`
 - `createdAt`
 - `updatedAt`
 
@@ -542,14 +562,19 @@ Fields:
 - `membershipId`
 - `razorpayOrderId`
 - `razorpayPaymentId`
+- `razorpaySignature`
 - `amount`
 - `currency`
 - `status`
 - `paymentMethod`
+- `paidAt`
+- `refundedAt`
+- `razorpayRefundId`
+- `failureReason`
 - `createdAt`
 - `updatedAt`
 
-Payment records must maintain unique identifiers to prevent duplicate processing.
+Payment records must maintain unique identifiers (`razorpayOrderId` unique, `razorpayPaymentId` unique sparse) to prevent duplicate processing. Amounts are stored in INR and converted to integer paise (`amount * 100`) at the Razorpay API boundary.
 
 ---
 
@@ -567,7 +592,8 @@ Base URL:
 | POST | `/auth/login` | Login user |
 | POST | `/auth/logout` | Logout user |
 | GET | `/auth/me` | Get current user |
-| PATCH | `/auth/profile` | Update profile |
+| PATCH | `/auth/profile` | Update profile (name, phone) |
+| PATCH | `/auth/change-password` | Change account password |
 
 ## 11.2 Membership Plan APIs
 
@@ -575,26 +601,28 @@ Base URL:
 |---|---|---|
 | GET | `/plans` | Get active plans |
 | GET | `/plans/:id` | Get plan details |
+| GET | `/admin/plans` | Get all plans (active and inactive) |
 | POST | `/admin/plans` | Create plan |
-| PATCH | `/admin/plans/:id` | Update plan |
+| PATCH | `/admin/plans/:id` | Update plan (including re-enable/disable) |
 | DELETE | `/admin/plans/:id` | Disable plan |
 
 ## 11.3 Membership APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/memberships/purchase` | Initiate membership purchase |
 | GET | `/memberships/my` | Get user memberships |
-| GET | `/memberships/:id` | Get membership details |
 | GET | `/memberships/history` | Get membership history |
+| GET | `/memberships/:id` | Get membership details |
+
+*(Note: Declare `/memberships/my` and `/memberships/history` before `/memberships/:id` in Express routing.)*
 
 ## 11.4 Payment APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/payments/create-order` | Create Razorpay order |
-| POST | `/payments/verify` | Verify payment |
-| POST | `/payments/webhook` | Process Razorpay webhook |
+| POST | `/payments/create-order` | Validate plan, create pending Membership & Payment, and create Razorpay order |
+| POST | `/payments/verify` | Verify payment signature and activate membership |
+| POST | `/payments/webhook` | Process Razorpay webhook (raw body verification) |
 | GET | `/payments/my` | Get payment history |
 
 ## 11.5 Admin APIs
@@ -602,10 +630,18 @@ Base URL:
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/admin/dashboard` | Dashboard analytics |
-| GET | `/admin/users` | Get all users |
+| GET | `/admin/users` | Get all users (with search & pagination) |
+| GET | `/admin/users/:id` | Get user details and memberships |
 | GET | `/admin/memberships` | Get all memberships |
-| GET | `/admin/payments` | Get all payments |
-| PATCH | `/admin/users/:id/status` | Update user status |
+| GET | `/admin/payments` | Get all payments (with search & status filter) |
+| PATCH | `/admin/users/:id/status` | Update user active/deactivated status |
+| POST | `/admin/payments/:id/refund` | Initiate Razorpay refund and update statuses |
+
+## 11.6 Public Contact API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/contact` | Submit contact inquiry from homepage contact form |
 
 All admin APIs must require admin authorization.
 
@@ -617,9 +653,10 @@ All admin APIs must require admin authorization.
 
 - Secure password hashing.
 - JWT-based authentication.
-- HTTP-only cookies.
+- `HttpOnly` cookies (`SameSite=Lax`, `Secure` in production) with same-site custom domain deployment and Vite proxy in local development.
 - HTTPS in production.
-- Role-based access control.
+- Role-based access control and DB `isActive` verification on protected requests.
+- Idempotent admin bootstrap (`npm run seed:admin`) via environment variables; public admin registration disabled.
 - Input validation.
 - Rate limiting.
 - CORS configuration.
@@ -748,7 +785,7 @@ Deliverables:
 
 ## Phase 6 — Deployment
 
-Suggested platforms:
+Suggested platforms (using same-site custom domains for cookie authentication):
 - Frontend: Vercel
 - Backend: Render or AWS
 - Database: MongoDB Atlas
@@ -790,6 +827,7 @@ The following features are outside the initial MVP:
 - Coupon codes.
 - Referral system.
 - Multiple gym branches.
+- Dynamic gym information management.
 - Mobile application.
 
 ---
@@ -798,15 +836,15 @@ The following features are outside the initial MVP:
 
 The initial MVP will include:
 
-- Public gym website.
+- Public gym website (including Trainers and Contact form sections).
 - User authentication.
 - Three membership plans.
-- Razorpay payment integration.
+- Razorpay payment integration (including admin-initiated refunds).
 - Membership activation and expiry.
 - User dashboard.
 - Payment history.
 - Admin dashboard.
-- Membership and user management.
+- Membership, payment, and user management.
 
 **Final Product Goal:**
 

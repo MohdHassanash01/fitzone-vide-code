@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* FitZone Color Tokens */
+  --fz-neon-lime: #b6ff3b;
+  --fz-on-neon-lime: #121f00;
+  --fz-primary-container: #223600;
+  --fz-on-primary-container: #d4ff92;
+  --fz-secondary: #c7f086;
+
+  --fz-surface: #0e0e11;
+  --fz-surface-container-low: #16161a;
+  --fz-surface-container: #1e1e24;
+  --fz-surface-container-high: #282830;
+  --fz-surface-container-highest: #303034;
+
+  --fz-on-surface: #f3eff5;
+  --fz-on-surface-variant: #acaab0;
+  --fz-outline: #78767b;
+  --fz-outline-variant: #303034;
+
+  --fz-success: #95da03;
+  --fz-warning: #f59e0b;
+  --fz-error: #ff897d;
+
+  /* FitZone Typography */
+  --fz-font-display: 'Red Hat Display', sans-serif;
+  --fz-font-body: 'Commissioner', sans-serif;
+  --fz-font-mono: 'Source Code Pro', monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--fz-surface);
+    color: var(--fz-on-surface);
+    font-family: var(--fz-font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--fz-font-display);
+  }
+}
+
+.lime-ambient {
+  box-shadow: 0 0 60px -15px rgba(182, 255, 59, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
